@@ -1,0 +1,50 @@
+version: "3.8"
+
+services:
+  ursim_left:
+    image: universalrobots/ursim_e-series
+    container_name: ursim_left
+    restart: unless-stopped
+
+    ports:
+      - "5901:5900"
+      - "6081:6080"
+      - "29991:29999"
+      - "30011:30001"
+      - "30012:30002"
+      - "30013:30003"
+      - "30014:30004"
+
+    volumes:
+      - ./left/programs:/ursim/programs
+      - ./left/urcaps:/urcaps
+
+    networks:
+      ursim_net:
+        ipv4_address: 192.168.56.101
+
+  ursim_right:
+    image: universalrobots/ursim_e-series
+    container_name: ursim_right
+    restart: unless-stopped
+
+    ports:
+      - "5902:5900"
+      - "6082:6080"
+      - "29992:29999"
+      - "30021:30001"
+      - "30022:30002"
+      - "30023:30003"
+      - "30024:30004"
+
+    volumes:
+      - ./right/programs:/ursim/programs
+      - ./right/urcaps:/urcaps
+
+    networks:
+      ursim_net:
+        ipv4_address: 192.168.56.102
+
+networks:
+  ursim_net:
+    external: true
